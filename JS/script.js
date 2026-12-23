@@ -1,4 +1,5 @@
 const tablero = document.getElementById('tablero');
+let turno = document.getElementById('turno');
 let casillas = [
 [null, null, null],
 [null, null, null],
@@ -6,15 +7,36 @@ let casillas = [
 ];
 let ficha = "../IMG/circle.svg"
 
+turno.setAttribute('src', ficha);
+cambiarTurno(ficha);
+
 for (let i = 0; i < 9; i++){
     let div = document.createElement('div');
     div.setAttribute('id', 'casilla');
-    div.dataset.position = i+1;
+    div.dataset.position = i;
     tablero.appendChild(div);
     console.log('Div position: ' + div.dataset.position);
 }
 
 tablero.addEventListener('click', (e) => {
-    let casilla = e.target
-    console.log('Casilla clicada: ', casilla.dataset.position);
+    let casilla = null;
+
+    if(e.target instanceof HTMLElement && e.target.tagName === 'DIV'){
+        casilla = e.target;
+        console.log('Casilla clicada: ', casilla.dataset.position, 'Ficha: ', ficha);
+        ficha = cambiarTurno(ficha);
+    }
+    
 });
+
+
+function cambiarTurno(ficha){
+    if (ficha == '../IMG/x.svg'){
+        ficha = '../IMG/circle.svg';
+    }
+    else{
+        ficha = '../IMG/x.svg'
+    }
+    turno.setAttribute('src', ficha);
+    return ficha;
+}
