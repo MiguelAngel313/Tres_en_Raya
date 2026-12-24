@@ -5,10 +5,11 @@ let casillas = [
 [null, null, null],
 [null, null, null]
 ];
-let ficha = "../IMG/circle.svg"
+let reiniciar = document.getElementById('boton');
+let ficha = "../IMG/x.svg"
 
 turno.setAttribute('src', ficha);
-cambiarTurno(ficha);
+
 
 for (let i = 0; i < 9; i++){
     let div = document.createElement('div');
@@ -40,3 +41,7 @@ function cambiarTurno(ficha){
     turno.setAttribute('src', ficha);
     return ficha;
 }
+
+reiniciar.addEventListener('click', () => {
+    location.reload();
+});
