@@ -8,6 +8,12 @@ let casillas = [
 let reiniciar = document.getElementById('boton');
 let ficha = "../IMG/x.svg"
 
+const LINEAS = [
+  [0,1,2], [3,4,5], [6,7,8],
+  [0,3,6], [1,4,7], [2,5,8],
+  [0,4,8], [2,4,6]
+];
+
 turno.setAttribute('src', ficha);
 
 
@@ -26,7 +32,6 @@ tablero.addEventListener('click', (e) => {
         casilla = e.target;
         console.log('Casilla clicada: ', casilla.dataset.position, 'Ficha: ', ficha);
         colocarFicha(e.target);
-        ficha = cambiarTurno(ficha);
     }
     
 });
@@ -36,12 +41,15 @@ function colocarFicha(elemento){
     
     if (ficha == "../IMG/x.svg" && casillas[posicion] == ""){
         casillas[posicion] = "X";
+        mostrarFichaEnPantalla(elemento);
+        ficha = cambiarTurno(ficha);
     }
     else if(ficha == "../IMG/circle.svg" && casillas[posicion] == ""){
         casillas[posicion] = "O";
+        mostrarFichaEnPantalla(elemento);
+        ficha = cambiarTurno(ficha);
     }
 
-    console.log(casillas);
 }
 
 
@@ -54,6 +62,16 @@ function cambiarTurno(ficha){
     }
     turno.setAttribute('src', ficha);
     return ficha;
+}
+
+function mostrarFichaEnPantalla(elemento){
+    elemento.innerHTML = ` <img src="${ficha}">`;
+}
+
+function hayTresEnRaya(tablero) {
+  return LINEAS.some(([a, b, c]) =>
+    tablero[a] && tablero[a] === tablero[b] && tablero[a] === tablero[c]
+  );
 }
 
 reiniciar.addEventListener('click', () => {
