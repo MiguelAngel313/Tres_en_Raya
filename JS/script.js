@@ -1,9 +1,9 @@
 const tablero = document.getElementById('tablero');
 let turno = document.getElementById('turno');
 let casillas = [
-[null, null, null],
-[null, null, null],
-[null, null, null]
+    "", "", "",
+    "", "", "",
+    "", "", "",
 ];
 let reiniciar = document.getElementById('boton');
 let ficha = "../IMG/x.svg"
@@ -25,10 +25,24 @@ tablero.addEventListener('click', (e) => {
     if(e.target instanceof HTMLElement && e.target.tagName === 'DIV'){
         casilla = e.target;
         console.log('Casilla clicada: ', casilla.dataset.position, 'Ficha: ', ficha);
+        colocarFicha(e.target);
         ficha = cambiarTurno(ficha);
     }
     
 });
+
+function colocarFicha(elemento){
+    let posicion = elemento.dataset.position
+    
+    if (ficha == "../IMG/x.svg" && casillas[posicion] == ""){
+        casillas[posicion] = "X";
+    }
+    else if(ficha == "../IMG/circle.svg" && casillas[posicion] == ""){
+        casillas[posicion] = "O";
+    }
+
+    console.log(casillas);
+}
 
 
 function cambiarTurno(ficha){
