@@ -1,4 +1,5 @@
 const tablero = document.getElementById('tablero');
+let texto = document.querySelector('h1');
 let turno = document.getElementById('turno');
 let casillas = [
     "", "", "",
@@ -33,19 +34,25 @@ tablero.addEventListener('click', (e) => {
         console.log('Casilla clicada: ', casilla.dataset.position, 'Ficha: ', ficha);
         colocarFicha(e.target);
     }
-    
 });
 
 function colocarFicha(elemento){
     let posicion = elemento.dataset.position
+    console.log(tablero);
     
-    if (ficha == "../IMG/x.svg" && casillas[posicion] == ""){
+    if (ficha == "../IMG/x.svg" && casillas[posicion] == "" && !hayTresEnRaya(casillas)){
         casillas[posicion] = "X";
+        if(hayTresEnRaya(casillas)){
+            texto.innerHTML = `Ganador! &nbsp; <img id="turno" src="${ficha}"></img>`;
+        }
         mostrarFichaEnPantalla(elemento);
         ficha = cambiarTurno(ficha);
     }
-    else if(ficha == "../IMG/circle.svg" && casillas[posicion] == ""){
+    else if(ficha == "../IMG/circle.svg" && casillas[posicion] == "" && !hayTresEnRaya(casillas)){
         casillas[posicion] = "O";
+        if(hayTresEnRaya(casillas)){
+            texto.innerHTML = `Ganador! &nbsp; <img id="turno" src="${ficha}"></img>`;
+        }
         mostrarFichaEnPantalla(elemento);
         ficha = cambiarTurno(ficha);
     }
