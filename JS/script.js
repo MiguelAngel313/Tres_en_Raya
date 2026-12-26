@@ -15,9 +15,11 @@ const LINEAS = [
   [0,4,8], [2,4,6]
 ];
 
+let jugadas = 0;
+
 turno.setAttribute('src', ficha);
 
-
+//Crear las casillas para el tablero
 for (let i = 0; i < 9; i++){
     let div = document.createElement('div');
     div.setAttribute('id', 'casilla');
@@ -26,37 +28,44 @@ for (let i = 0; i < 9; i++){
     console.log('Div position: ' + div.dataset.position);
 }
 
-tablero.addEventListener('click', (e) => {
-    let casilla = null;
+    //Colocar la ficha en las casillas correspondientes.
+    tablero.addEventListener('click', (e) => {
+        let casilla = null;
+        
+        if(e.target instanceof HTMLElement && e.target.tagName === 'DIV'){
+            casilla = e.target;
+            colocarFicha(e.target);
+        }
+    });
+    
 
-    if(e.target instanceof HTMLElement && e.target.tagName === 'DIV'){
-        casilla = e.target;
-        console.log('Casilla clicada: ', casilla.dataset.position, 'Ficha: ', ficha);
-        colocarFicha(e.target);
-    }
-});
 
 function colocarFicha(elemento){
     let posicion = elemento.dataset.position
-    console.log(tablero);
     
     if (ficha == "../IMG/x.svg" && casillas[posicion] == "" && !hayTresEnRaya(casillas)){
+        jugadas++;
         casillas[posicion] = "X";
         if(hayTresEnRaya(casillas)){
             texto.innerHTML = `Ganador! &nbsp; <img id="turno" src="${ficha}"></img>`;
+        }else if(jugadas==9){
+            texto.innerHTML = "Empate!";
         }
         mostrarFichaEnPantalla(elemento);
         ficha = cambiarTurno(ficha);
     }
     else if(ficha == "../IMG/circle.svg" && casillas[posicion] == "" && !hayTresEnRaya(casillas)){
+        jugadas++;
         casillas[posicion] = "O";
         if(hayTresEnRaya(casillas)){
             texto.innerHTML = `Ganador! &nbsp; <img id="turno" src="${ficha}"></img>`;
+        }else if(jugadas==9){
+            texto.innerHTML = "Empate!";
         }
         mostrarFichaEnPantalla(elemento);
         ficha = cambiarTurno(ficha);
     }
-
+    console.log('Jugadas: ', jugadas);
 }
 
 
